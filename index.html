@@ -4,228 +4,579 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10243b">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PPL Study">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>PPL Study</title>
+<script>try{var s=JSON.parse(localStorage.getItem("ppl-study-v3")||"{}"),t=s.theme||"auto";document.documentElement.dataset.theme=t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t}catch(e){}</script>
 <style>
-:root{color-scheme:light;--navy:#10243b;--blue:#36a9d6;--pale:#e8f7fd;--ink:#17283b;--muted:#718096;--bg:#f2f6fa;--line:#e4ebf2;--white:#fff;--green:#198a69;--red:#b94d48;--shadow:0 10px 28px rgba(20,42,68,.07)}
+:root{--navy:#10243b;--blue:#36a9d6;--pale:#e8f7fd;--ink:#17283b;--muted:#718096;--bg:#f2f6fa;--line:#e4ebf2;--card:#fff;--field:#fbfdff;--fline:#dce5ee;--kpi:#f6f9fc;--track:#edf2f6;--green:#198a69;--red:#b94d48;--aink:#126b91;--val:#1686b6;--tink:#5f7084;--lab:#586b80;--ibg:#eef7ff;--iline:#d7eafa;--iink:#315d7b;--wbg:#fff8e9;--wline:#f1e2c2;--wink:#7a5a27;--dbg:#fff0ef;--tag:#16749b;--sel:#10243b;--selink:#fff;--hd1:#10243b;--hd2:#1b4264;--shadow:0 10px 28px rgba(20,42,68,.07);--c0:#2f78b7;--c1:#c2692a;--c2:#7b55c4;--c3:#c24470;--c4:#1f8a74;--c5:#8f7a14;--c6:#4a8a2c;--c7:#b84545;--c8:#5d6e85;color-scheme:light}
+html[data-theme="dark"]{--navy:#0b1827;--ink:#e6edf5;--muted:#93a4b7;--bg:#0b1119;--line:#223142;--card:#121c28;--field:#0e1722;--fline:#2a3b4f;--kpi:#0e1722;--track:#1d2b3a;--aink:#7fd0f0;--val:#62c8ee;--tink:#9fb0c3;--lab:#9fb0c3;--pale:#16303f;--ibg:#12283a;--iline:#1d3d57;--iink:#a7d3ee;--wbg:#2a2214;--wline:#4a3c1f;--wink:#e8c887;--dbg:#33191a;--tag:#8fd6f2;--green:#3fc29a;--red:#e07a74;--sel:#36a9d6;--selink:#06131f;--hd1:#0b1827;--hd2:#143049;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:0 15px}
-header{margin:0 -15px 16px;padding:calc(18px + env(safe-area-inset-top)) 19px 22px;background:linear-gradient(140deg,#10243b,#1b4264);color:#fff;border-radius:0 0 25px 25px}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:0 15px}[hidden]{display:none!important}
+header{margin:0 -15px 16px;padding:calc(18px + env(safe-area-inset-top)) 19px 22px;background:linear-gradient(140deg,var(--hd1),var(--hd2));color:#fff;border-radius:0 0 25px 25px}
 .top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:17px;font-weight:900;letter-spacing:1.4px}.brand span{color:#62c8ee}.chip{font-size:10px;border:1px solid #ffffff3d;color:#d5eaf5;padding:5px 9px;border-radius:30px}
 header h1{font-size:27px;line-height:1.13;margin:23px 0 7px}header p{font-size:13px;color:#c3d5e4;margin:0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff12;border:1px solid #ffffff1b;border-radius:13px;padding:10px}.stat b{font-size:19px;display:block}.stat small{font-size:10px;color:#c3d5e4}
-.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.tab{border:1px solid var(--line);background:#fff;color:#5f7084;border-radius:11px;padding:9px 12px;white-space:nowrap;font-size:12px;font-weight:750}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
-label{display:block;font-size:11px;font-weight:800;letter-spacing:.25px;color:#586b80;margin-bottom:7px}.field{margin-bottom:15px}input[type=date],input[type=time],input[type=number],select{width:100%;border:1px solid #dce5ee;border-radius:10px;padding:11px;background:#fbfdff;color:var(--ink)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{display:block;text-align:center;padding:9px 0;border:1px solid #dfe7ef;border-radius:9px;background:#f8fafc;color:#607187;font-size:10px}.day input{display:none}.day:has(input:checked){background:var(--navy);color:white;border-color:var(--navy)}
-input[type=range]{width:100%;accent-color:var(--blue)}.range-line{display:flex;justify-content:space-between;align-items:center}.value{font-weight:850;color:#1686b6}
-.btn{border:0;border-radius:11px;background:var(--navy);color:white;padding:12px 15px;font-weight:800;width:100%}.btn.alt{background:var(--pale);color:#126b91}.btn.outline{background:#fff;color:#506176;border:1px solid var(--line)}.btn.danger{background:#fff0ef;color:var(--red)}
-.progress{height:8px;background:#edf2f6;border-radius:20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#249bcf,#69c9eb);border-radius:20px;transition:width .2s}
-.subject{padding:12px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0}.subject-head{display:flex;justify-content:space-between;gap:10px}.subject-name{font-size:13px;font-weight:800}.subject-en{font-size:10px;color:var(--muted);margin-top:2px}.pct{font-size:12px;font-weight:850;color:#1686b6}
-.task{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--green);flex:none}.task strong{font-size:13px}.task small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tag{display:inline-block;background:var(--pale);color:#16749b;border-radius:6px;padding:3px 7px;font-size:10px;margin-top:5px;font-weight:750}
-.notice{padding:11px 12px;background:#fff8e9;border:1px solid #f1e2c2;color:#7a5a27;border-radius:11px;font-size:11px;margin-bottom:12px}.info{padding:11px 12px;background:#eef7ff;border:1px solid #d7eafa;color:#315d7b;border-radius:11px;font-size:11px;margin:10px 0}.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}.empty b{display:block;color:var(--ink);margin-bottom:5px}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.kpi{background:#f6f9fc;border-radius:11px;padding:11px}.kpi b{font-size:19px;display:block}.kpi span{font-size:10px;color:var(--muted)}
-.daybox{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.daybox h3{display:flex;justify-content:space-between;font-size:12px;margin:0 0 7px}.daybox p{font-size:11px;color:#56677b;margin:5px 0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:1px solid var(--line);background:var(--card);color:var(--tink);border-radius:11px;padding:9px 12px;white-space:nowrap;font-size:12px;font-weight:750}.tab.active{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:700;color:var(--lab);margin-bottom:7px}.field{margin-bottom:15px}input[type=date],input[type=time],select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;border:1px solid var(--fline);border-radius:10px;padding:10px 12px;background:var(--field);color:var(--ink);-webkit-appearance:none;appearance:none;text-align:left;line-height:1.3;margin:0}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.3em;margin:0;padding:0}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.7}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.dayrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.dayrow:last-child{border:0}.dayrow span{font-size:13px;font-weight:650}.dayrow select{width:132px;padding:8px 10px}
+.value{font-weight:850;color:var(--val)}
+.btn{border:0;border-radius:11px;background:var(--sel);color:var(--selink);padding:12px 15px;font-weight:800;width:100%}.btn.alt{background:var(--pale);color:var(--aink)}.btn.outline{background:var(--card);color:var(--tink);border:1px solid var(--line)}.btn.danger{background:var(--dbg);color:var(--red)}
+.progress{height:8px;background:var(--track);border-radius:20px;overflow:hidden}.progress.thin{height:6px;margin-top:8px}.bar{height:100%;background:linear-gradient(90deg,#249bcf,#69c9eb);border-radius:20px;transition:width .2s}
+.subject-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.subject-name{font-size:13px;font-weight:800}.subject-en{font-size:11px;color:var(--muted);margin-top:2px}.pct{font-size:12px;font-weight:850;color:var(--val)}
+details.subj{border-bottom:1px solid var(--line);padding:12px 0}details.subj:last-child{border:0}details.subj summary{list-style:none;cursor:pointer}details.subj summary::-webkit-details-marker{display:none}
+.chaps{margin-top:8px}.chap{display:flex;gap:11px;align-items:flex-start;padding:9px 0;margin:0;font-weight:400;color:var(--ink);border-top:1px dashed var(--line)}.chap input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:1px}.chap b{font-size:13px;font-weight:650;display:block}.chap small{font-size:11px;color:var(--muted)}
+.task{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:1px}.task .txt{flex:1;min-width:0}.task strong{font-size:13px}.task small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tag{display:inline-block;background:var(--pale);color:var(--tag);border-radius:6px;padding:3px 7px;font-size:10px;margin-top:5px;font-weight:750}.tag.rev{background:var(--wbg);color:var(--wink)}
+.play{flex:none;border:1px solid var(--line);background:var(--card);color:var(--aink);border-radius:10px;width:38px;height:38px;font-size:13px}.play:disabled{opacity:.35}
+.clock{font-size:46px;font-weight:850;letter-spacing:1px;text-align:center;margin:6px 0 14px;font-variant-numeric:tabular-nums;color:var(--val)}
+.notice{padding:11px 12px;background:var(--wbg);border:1px solid var(--wline);color:var(--wink);border-radius:11px;font-size:12px;margin-bottom:12px}.info{padding:11px 12px;background:var(--ibg);border:1px solid var(--iline);color:var(--iink);border-radius:11px;font-size:12px;margin:10px 0}.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.kpi{background:var(--kpi);border-radius:11px;padding:11px}.kpi b{font-size:19px;display:block}.kpi span{font-size:11px;color:var(--muted)}
+.daybox{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.daybox h3{display:flex;justify-content:space-between;font-size:12px;margin:0 0 7px}.daybox p{font-size:12px;color:var(--tink);margin:5px 0}.daybox .rsv{font-size:11px;color:var(--muted)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:130px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 15px calc(10px + env(safe-area-inset-bottom));text-align:center;z-index:5}.bottom small{font-size:10px;color:#7d8a99}
-footer{text-align:center;color:#8a97a6;font-size:10px;padding:10px 0 20px}
+.range-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.chart text{fill:var(--muted);font-size:9px}.chart .grid{stroke:var(--line);stroke-width:1}.chart .act{stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.chart .tgt{stroke:var(--muted);fill:none;stroke-width:1.5;stroke-dasharray:4 4}.chart .bp{fill:var(--track)}.chart .bd{fill:var(--blue)}
+.sbar{margin:11px 0}.sbar .subject-head{align-items:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);opacity:.97;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 15px calc(10px + env(safe-area-inset-bottom));text-align:center;z-index:5}.bottom small{font-size:10px;color:var(--muted)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}.cal-head b{font-size:14px;text-transform:capitalize}.calnav{width:36px;height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal .wd{font-size:10px;color:var(--muted);text-align:center;padding-bottom:2px}
+.cal .d{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:var(--kpi);color:var(--muted);font-size:12px;font-weight:700;padding:0;text-align:left;overflow:hidden}.cal .d .n{position:absolute;top:4px;left:6px}
+.cal .d.has{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}.cal .d.miss{opacity:.4}.cal .d.today{box-shadow:0 0 0 2px var(--ink)}.cal .d.sel{outline:2px solid var(--blue);outline-offset:1px}
+.cal .d i{position:absolute;font-style:normal;font-size:11px}.cal .d .ok{right:4px;bottom:3px}.cal .d .fl{left:4px;bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 4px}.legend span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.drow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.drow .dot{margin-top:5px}.drow b{font-size:13px;display:block}.drow small{font-size:11px;color:var(--muted)}
+#dayDetail{margin-top:12px}#dayDetail h3{font-size:13px;margin:0 0 4px;text-transform:capitalize}
+details.lst summary{cursor:pointer;font-weight:750;font-size:13px;margin-bottom:6px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:10px 0 20px}
 @media(min-width:650px){header{margin-top:14px;border-radius:23px}.app{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="top"><div class="brand">✈ PPL <span>STUDY</span></div><div class="chip">STUDY PLANNER</div></div>
+ <div class="top"><div class="brand">✈ PPL <span>STUDY</span></div><div class="chip">Planning de révision</div></div>
  <h1>Ta théorie.<br>Ton rythme. Ton objectif.</h1>
  <p>Ton programme de révision PPL, adapté à tes disponibilités.</p>
- <div class="stats"><div class="stat"><b id="heroProgress">0%</b><small>Progression</small></div><div class="stat"><b id="heroDays">—</b><small>Jours restants</small></div><div class="stat"><b id="heroMinutes">—</b><small>Min / jour</small></div></div>
+ <div class="stats"><div class="stat"><b id="heroProgress">0%</b><small>Progression</small></div><div class="stat"><b id="heroDays">—</b><small>Jours restants</small></div><div class="stat"><b id="heroStreak">0</b><small>Série (jours)</small></div></div>
 </header>
 <nav class="tabs">
- <button class="tab active" data-tab="today">Aujourd'hui</button><button class="tab" data-tab="goal">Objectif</button><button class="tab" data-tab="subjects">Matières</button><button class="tab" data-tab="plan">Planning</button><button class="tab" data-tab="data">Données</button>
+ <button class="tab active" data-tab="today">Aujourd'hui</button><button class="tab" data-tab="goal">Objectif</button><button class="tab" data-tab="subjects">Matières</button><button class="tab" data-tab="plan">Planning</button><button class="tab" data-tab="stats">Stats</button><button class="tab" data-tab="data">Données</button>
 </nav>
+
 <section class="panel active" id="today">
+ <div id="alerts"></div>
+ <div class="card" id="timerCard" hidden><h2>Séance en cours</h2><p class="sub" id="timerLabel"></p><div class="clock" id="clock">00:00</div><button class="btn outline" id="timerCancel">Arrêter le chrono</button></div>
  <div class="card"><h2>Ta mission du jour</h2><p class="sub" id="dateLabel"></p><div id="todayTasks"></div></div>
- <div class="card"><h2>Vue d'ensemble</h2><p class="sub">Ton avancement vers la fin de ta théorie.</p><div class="range-line"><span style="font-size:11px;color:var(--muted)">Progression globale</span><b class="value" id="overallText">0%</b></div><div class="progress"><div class="bar" id="overallBar" style="width:0%"></div></div><div class="kpis"><div class="kpi"><b id="leftSubjects">9</b><span>Matières non terminées</span></div><div class="kpi"><b id="sessionCount">0</b><span>Séances planifiées</span></div></div></div>
+ <div class="card"><h2>Vue d'ensemble</h2><p class="sub">Ton avancement vers la fin de ta théorie.</p><div class="range-line"><span>Progression globale</span><b class="value" id="overallText">0%</b></div><div class="progress"><div class="bar" id="overallBar" style="width:0%"></div></div><div class="kpis"><div class="kpi"><b id="leftSubjects">9</b><span>Matières non terminées</span></div><div class="kpi"><b id="hoursLeft">—</b><span>Étude restante</span></div></div></div>
  <div class="notice">Les séances proposées sont un outil d'organisation. Suis toujours le programme et les consignes de ton DTO / ATO et de tes supports PPL officiels.</div>
 </section>
+
 <section class="panel" id="goal">
- <div class="card"><h2>Configure ton objectif</h2><p class="sub">L'application répartit les matières que tu n'as pas encore terminées jusqu'à ta date butoir.</p>
- <div class="field"><label for="deadline">DATE À LAQUELLE TU VEUX AVOIR TERMINÉ</label><input id="deadline" type="date"></div>
- <div class="field"><label>JOURS DE RÉVISION</label><div class="days"><label class="day"><input type="checkbox" value="1">Lun</label><label class="day"><input type="checkbox" value="2">Mar</label><label class="day"><input type="checkbox" value="3">Mer</label><label class="day"><input type="checkbox" value="4">Jeu</label><label class="day"><input type="checkbox" value="5">Ven</label><label class="day"><input type="checkbox" value="6">Sam</label><label class="day"><input type="checkbox" value="0">Dim</label></div></div>
- <div class="field"><div class="range-line"><label for="minutes">TEMPS DE RÉVISION PAR JOUR</label><b class="value"><span id="minutesValue">60</span> min</b></div><input id="minutes" type="range" min="15" max="240" step="5" value="60"></div>
+ <div class="card"><h2>Configure ton objectif</h2><p class="sub">L'application répartit les chapitres que tu n'as pas encore terminés jusqu'à ta date butoir.</p>
+ <div class="field"><label for="deadline">Date à laquelle tu veux avoir terminé</label><input id="deadline" type="date"></div>
+ <div class="field"><label>Temps de révision par jour</label><div id="dayGrid"></div></div>
  <button class="btn" id="saveGoal">Enregistrer et générer mon planning</button>
  </div>
- <div class="card"><h2>Rappel quotidien</h2><p class="sub">Choisis l'heure, puis ajoute le rappel à ton calendrier : iOS te notifiera chaque jour de révision, même app fermée.</p><div class="field"><label for="reminderTime">HEURE DU RAPPEL</label><input id="reminderTime" type="time" value="18:00"></div><button class="btn alt" id="icsBtn">Ajouter le rappel à mon calendrier</button><div class="info" id="notifyInfo">Le rappel suit tes jours de révision et s'arrête à ta date butoir. Si tu changes tes réglages, refais l'ajout et supprime l'ancien événement « Révision PPL » dans Calendrier. Si le bouton n'ouvre pas Calendrier depuis l'app installée, ouvre le site dans Safari et réessaie.</div></div>
+ <div class="card"><h2>Rappel quotidien</h2><p class="sub">Choisis l'heure, puis ajoute le rappel à ton calendrier : iOS te notifiera chaque jour de révision, même app fermée.</p>
+ <div class="field"><label for="reminderTime">Heure du rappel</label><input id="reminderTime" type="time" value="18:00"></div>
+ <button class="btn alt" id="icsBtn">Ajouter le rappel à mon calendrier</button>
+ <div class="info">Un événement est créé par jour de révision, avec la durée prévue ce jour-là, jusqu'à ta date butoir. Si tu changes tes réglages, refais l'ajout et supprime l'ancien événement « Révision PPL » dans Calendrier s'il reste en double. Si le bouton n'ouvre pas Calendrier depuis l'app installée, ouvre le site dans Safari et réessaie.</div></div>
 </section>
+
 <section class="panel" id="subjects">
- <div class="card"><h2>Ton bilan initial</h2><p class="sub">Renseigne ton niveau actuel pour chaque matière. Les curseurs sont modifiables à tout moment.</p><div id="subjectList"></div><button class="btn" id="saveSubjects" style="margin-top:12px">Enregistrer ma progression</button></div>
+ <div class="card"><h2>Ton programme</h2><p class="sub">Coche les chapitres que tu maîtrises déjà. Ils reviendront en révision espacée plutôt qu'en étude. Durées estimées d'après les heures de cours des formations PPL (environ 90 h au total) : à ajuster selon ton rythme.</p><div id="subjectList"></div></div>
 </section>
-<section class="panel" id="plan"><div class="card"><h2>Planning prévisionnel</h2><p class="sub" id="planSubtitle">Basé sur tes réglages et ton avancement.</p><div id="schedule"></div><button class="btn alt" id="rebuild">Recalculer le planning</button></div></section>
-<section class="panel" id="data"><div class="card"><h2>Sauvegarde de tes données</h2><p class="sub">Tes données sont enregistrées sur cet appareil. Exporte régulièrement une copie pour éviter de les perdre si tu changes de téléphone ou de navigateur.</p><div class="actions"><button class="btn alt" id="exportBtn">Exporter ma sauvegarde</button><button class="btn outline" id="importBtn">Importer une sauvegarde</button><input id="importFile" type="file" accept="application/json" hidden></div><p style="font-size:11px;color:var(--muted);margin:12px 0 0">La sauvegarde contient tes réglages, tes progrès et tes séances cochées. Elle n'est pas envoyée sur un serveur.</p></div><div class="card"><h2>À propos</h2><p class="sub">PPL Study est un outil personnel de planification. Il ne constitue pas un cours agréé, ne valide aucune compétence et ne remplace pas les manuels, cours ou examens officiels.</p><button class="btn danger" id="resetBtn">Réinitialiser toutes mes données</button></div></section>
+
+<section class="panel" id="plan">
+ <div class="card"><h2>Planning prévisionnel</h2><p class="sub" id="planSubtitle">Basé sur tes réglages et ton avancement.</p>
+ <div class="cal-head"><button class="calnav" id="calPrev" aria-label="Mois précédent">‹</button><b id="calTitle"></b><button class="calnav" id="calNext" aria-label="Mois suivant">›</button></div>
+ <div class="cal" id="calGrid"></div><div class="legend" id="calLegend"></div><div id="dayDetail"></div></div>
+ <div class="card"><details class="lst"><summary>Voir le planning en liste</summary><div id="schedule"></div></details><button class="btn alt" id="rebuild" style="margin-top:10px">Recalculer le planning</button></div>
+</section>
+
+<section class="panel" id="stats">
+ <div class="card"><h2>Régularité</h2><p class="sub">Une journée compte quand toutes ses séances sont terminées. Les jours de repos ne cassent pas la série.</p><div class="kpis"><div class="kpi"><b id="stCur">0</b><span>Série en cours</span></div><div class="kpi"><b id="stBest">0</b><span>Meilleure série</span></div><div class="kpi"><b id="stHours">0 h</b><span>Temps révisé</span></div><div class="kpi"><b id="stSessions">0</b><span>Jours complets</span></div></div></div>
+ <div class="card"><h2>Progression et objectif</h2><p class="sub">La ligne pointillée est la trajectoire pour finir à ta date butoir.</p><div id="lineChart"></div></div>
+ <div class="card"><h2>14 derniers jours</h2><p class="sub">Temps révisé (plein) comparé au temps prévu (clair).</p><div id="barChart"></div></div>
+ <div class="card"><h2>Par matière</h2><div id="subjectBars"></div></div>
+</section>
+
+<section class="panel" id="data">
+ <div class="card"><h2>Sauvegarde de tes données</h2><p class="sub">Tes données sont enregistrées sur cet appareil. Exporte régulièrement une copie pour éviter de les perdre si tu changes de téléphone ou de navigateur.</p><div class="actions"><button class="btn alt" id="exportBtn">Exporter ma sauvegarde</button><button class="btn outline" id="importBtn">Importer une sauvegarde</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="sub" style="margin:12px 0 0" id="lastExportLabel"></p></div>
+ <div class="card"><h2>Apparence</h2><div class="field" style="margin:0"><label for="themeSel">Thème</label><select id="themeSel"><option value="auto">Automatique (selon l'iPhone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></div></div>
+ <div class="card"><h2>À propos</h2><p class="sub">PPL Study est un outil personnel de planification. Il ne constitue pas un cours agréé, ne valide aucune compétence et ne remplace pas les manuels, cours ou examens officiels.</p><button class="btn danger" id="resetBtn">Réinitialiser toutes mes données</button></div>
+</section>
 <footer>PPL STUDY • Données stockées localement sur ton appareil.</footer>
 </div>
 <div class="bottom"><small>Installation iPhone : Safari → Partager → Sur l'écran d'accueil</small></div>
+
 <script>
 const SUBJECTS=[["Droit aérien","Air Law"],["Connaissance générale de l'aéronef","Aircraft General Knowledge"],["Performance et préparation du vol","Flight Performance & Planning"],["Facteurs humains","Human Performance"],["Météorologie","Meteorology"],["Navigation","Navigation"],["Procédures opérationnelles","Operational Procedures"],["Principes du vol","Principles of Flight"],["Communications","Communications"]];
-const STORE="ppl-study-v2";
-const BLOCK=15,STEP=5; // 1 bloc = 15 min = +5 % sur la matière
-const defaults=()=>({deadline:"",days:[1,2,3,4,5],minutes:60,progress:Array(9).fill(0),reminder:"18:00",todayPlan:null});
+/* Chapitres : [nom, durée estimée en blocs de 15 min] */
+const CH=[
+[["Organisation de l'aviation civile (OACI, AESA, DGAC)",4],["Licences et aptitudes médicales",4],["Règles de l'air",7],["Espaces aériens et classification",6],["Services de la circulation aérienne (ATS)",6],["Aérodromes et aides visuelles",4],["Documents de bord, immatriculation, assurance",3],["Accidents, incidents et sûreté",3]],
+[["Cellule, ailes et gouvernes",6],["Train d'atterrissage, roues et freins",4],["Moteur à pistons",11],["Allumage, carburateur et givrage",6],["Carburant, lubrification et refroidissement",6],["Hélice",6],["Circuits électriques",6],["Instruments de pression (altimètre, badin, variomètre)",9],["Compas, horizon artificiel, conservateur de cap",8]],
+[["Masse et centrage : notions",6],["Devis de masse et centrage",9],["Performances au décollage",9],["Performances à l'atterrissage",6],["Montée, croisière et plafond",8],["Planification du carburant",8],["Plan de vol",6],["Lecture des abaques du manuel de vol",6]],
+[["Physiologie, oxygène et hypoxie",4],["Vision et audition",4],["Illusions et désorientation spatiale",4],["Santé, alcool et médicaments",4],["Fatigue et stress",4],["Décision, communication et gestion des menaces",8]],
+[["Atmosphère, température et pression",4],["Le vent",4],["Humidité, nuages et brouillard",4],["Précipitations",2],["Masses d'air et fronts",4],["Systèmes de pression",3],["Givrage",3],["Orages et turbulences",4],["Cisaillement, relief et ondes",3],["METAR, TAF et SIGMET",4],["Cartes météo et briefing",3]],
+[["Terre, coordonnées et distances",4],["Cartes et projections",5],["Cap, route, dérive et vent",7],["Triangle des vitesses",7],["Magnétisme : variation et déviation",5],["Navigation à l'estime et heures",5],["Radionavigation : VOR et NDB",6],["DME, ILS et radar",4],["GNSS / GPS",4],["Préparation d'une navigation",4]],
+[["Généralités, check-lists et briefing",4],["Départ, décollage et bruit",3],["Arrivée, approche et atterrissage",5],["Remise de gaz",3],["Pannes et urgences (moteur, incendie)",5],["Turbulence de sillage et conditions dangereuses",5]],
+[["Aérodynamique de base",4],["Portance et traînée",5],["Polaire et finesse",4],["Décrochage et vrille",4],["Stabilité",4],["Commandes de vol et compensateurs",4],["Dispositifs hypersustentateurs",3],["Facteur de charge et domaine de vol",4],["Hélice et effets moteur",4]],
+[["Alphabet et phraséologie de base",4],["Procédures de communication VFR",7],["Détresse et urgence",6],["Panne radio",4],["Informations en vol (ATIS, VOLMET)",4]]
+].map(a=>a.map(c=>({n:c[0],b:c[1]})));
+const OLD_B=[[3,3,5,4,4,3,2,2],[3,2,5,3,3,3,3,4,4],[3,4,4,3,4,4,3,3],[2,2,2,2,2,4],[4,4,4,2,4,3,3,4,3,4,3],[3,4,5,5,4,4,5,3,3,3],[2,2,3,2,3,3],[3,4,3,3,3,3,2,3,3],[2,4,3,2,2]],CH_V=2;
+const BLOCK=15,INTERVALS=[3,10,25],STORE="ppl-study-v3",OLD="ppl-study-v2";
+const DNAMES=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],DORDER=[1,2,3,4,5,6,0],MIN_OPTS=[0,15,30,45,60,75,90,120,150,180,240];
+const defaults=()=>({deadline:"",start:"",dayMinutes:[0,60,60,60,60,60,0],reminder:"18:00",theme:"auto",done:{},fin:{},todayPlan:null,history:{},lastExport:"",timer:null,chv:CH_V});
 let state=defaults();
 const $=id=>document.getElementById(id);
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch(e){return false}}
-function sanitize(){
- delete state.completed;
- if(!Array.isArray(state.progress)||state.progress.length!==9)state.progress=Array(9).fill(0);
- if(!state.todayPlan||typeof state.todayPlan.date!=="string"||!Array.isArray(state.todayPlan.items))state.todayPlan=null;
-}
-function load(){try{const raw=localStorage.getItem(STORE);if(raw){state={...defaults(),...JSON.parse(raw)};sanitize()}}catch(e){state=defaults()}}
+const TOT=CH.map(ch=>ch.reduce((a,c)=>a+c.b,0)),ALLTOT=TOT.reduce((a,b)=>a+b,0);
+const openSet=new Set();
+
+/* ---------- utilitaires ---------- */
 const pad=n=>String(n).padStart(2,"0");
 function keyDate(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
-function parseDate(s){if(!s)return null;const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function parseDate(s){if(!s||typeof s!=="string")return null;const p=s.split("-").map(Number);if(p.length!==3||p.some(isNaN))return null;return new Date(p[0],p[1]-1,p[2])}
 function labelDate(d){return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
-function pct(){return Math.round(state.progress.reduce((a,b)=>a+b,0)/9)}
-function datesForPlan(){if(!state.deadline||!state.days.length)return[];const start=new Date();start.setHours(0,0,0,0);const end=parseDate(state.deadline);if(!end||end<start)return[];const out=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){if(state.days.includes(d.getDay()))out.push(new Date(d));}return out}
-function blocksPerDay(){return Math.max(1,Math.floor(state.minutes/BLOCK))}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function todayStart(){const d=new Date();d.setHours(0,0,0,0);return d}
+function fmtH(blocks){const m=blocks*BLOCK,h=Math.floor(m/60),r=m%60;return h?h+" h"+(r?" "+pad(r):""):r+" min"}
+function fmtMin(o){return o===0?"Repos":o<60?o+" min":Math.floor(o/60)+" h"+(o%60?" "+pad(o%60):"")}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch(e){return false}}
+function doneIn(s){return CH[s].reduce((a,c,i)=>a+Math.min(c.b,state.done[s+"."+i]||0),0)}
+function subjPct(s){return Math.round(100*doneIn(s)/TOT[s])}
+function allDone(){let d=0;for(let s=0;s<9;s++)d+=doneIn(s);return d}
+function pct(){return Math.round(100*allDone()/ALLTOT)}
+function remainingBlocks(){return ALLTOT-allDone()}
+function remaining(){return CH.map((chs,s)=>chs.map((c,i)=>Math.max(0,c.b-(state.done[s+"."+i]||0))))}
+function dayBlocks(d){return Math.floor((state.dayMinutes[d.getDay()]||0)/BLOCK)}
+function newCap(cap){return cap>=4?cap-Math.max(1,Math.floor(cap*0.2)):cap}
+function chName(it){return CH[it.subject][it.ch].n}
 
-/* Planning : rotation entre les matières non terminées, par blocs de 15 min (séances de 15 ou 30 min).
-   Le jour même est figé dans state.todayPlan pour que cocher une séance ne décale pas les autres. */
+/* ---------- migration, chargement ---------- */
+function migrate(v){
+ const s=defaults(),today=keyDate(new Date());
+ if(typeof v.deadline==="string")s.deadline=v.deadline;
+ if(typeof v.reminder==="string")s.reminder=v.reminder;
+ if(Array.isArray(v.days)&&typeof v.minutes==="number"){s.dayMinutes=[0,0,0,0,0,0,0];v.days.forEach(d=>{if(d>=0&&d<=6)s.dayMinutes[d]=v.minutes})}
+ if(Array.isArray(v.progress)&&v.progress.length===9){
+  CH.forEach((chs,si)=>{let budget=Math.round((+v.progress[si]||0)/100*TOT[si]);chs.forEach((c,ci)=>{const take=Math.min(c.b,budget);if(take>0){s.done[si+"."+ci]=take;budget-=take;if(take>=c.b)s.fin[si+"."+ci]={d:today,r:0}}})});
+ }
+ if(s.deadline)s.start=today;
+ return s;
+}
+function rescale(){
+ if(state.chv===CH_V)return;
+ for(const key in state.done){
+  const p=key.split(".").map(Number),s=p[0],c=p[1];
+  if(!CH[s]||!CH[s][c]||!OLD_B[s]||!OLD_B[s][c]){delete state.done[key];continue}
+  const o=OLD_B[s][c],n=CH[s][c].b,v=state.done[key];
+  state.done[key]=v>=o?n:Math.min(n,Math.round(v/o*n));
+ }
+ state.todayPlan=null;state.chv=CH_V;
+}
+function sanitize(){
+ const d=defaults();
+ if(!Array.isArray(state.dayMinutes)||state.dayMinutes.length!==7)state.dayMinutes=d.dayMinutes;
+ state.dayMinutes=state.dayMinutes.map(x=>Math.max(0,Math.min(480,+x||0)));
+ ["done","fin","history"].forEach(k=>{if(!state[k]||typeof state[k]!=="object"||Array.isArray(state[k]))state[k]=d[k]});
+ if(!["auto","light","dark"].includes(state.theme))state.theme="auto";
+ const tp=state.todayPlan;
+ const okItem=x=>x&&(x.type==="study"||x.type==="review")&&CH[x.subject]&&CH[x.subject][x.ch]&&x.blocks>0;
+ if(!tp||typeof tp.date!=="string"||!Array.isArray(tp.items)||!tp.items.every(okItem))state.todayPlan=null;
+ const t=state.timer;if(!t||typeof t.endAt!=="number"||typeof t.sig!=="string"||typeof t.date!=="string")state.timer=null;
+ if(typeof state.deadline!=="string")state.deadline="";
+ if(typeof state.start!=="string")state.start="";
+ if(typeof state.lastExport!=="string")state.lastExport="";
+ rescale();
+}
+function load(){
+ try{
+  const raw=localStorage.getItem(STORE);
+  if(raw){const pv=JSON.parse(raw);state={...defaults(),...pv};state.chv=pv.chv}
+  else{const old=localStorage.getItem(OLD);if(old){const v=JSON.parse(old);if(Array.isArray(v.progress))state=migrate(v)}}
+  sanitize();
+ }catch(e){state=defaults()}
+}
+
+/* ---------- thème ---------- */
+function applyTheme(){const t=state.theme,dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=t==="auto"?(dark?"dark":"light"):t}
+
+/* ---------- planning ---------- */
+function datesForPlan(){
+ if(!state.deadline)return[];const start=todayStart(),end=parseDate(state.deadline);if(!end||end<start)return[];
+ const out=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){if(dayBlocks(d)>0)out.push(new Date(d))}return out;
+}
+/* Choisit à chaque fois la matière la moins avancée (en %), pour que tout progresse en parallèle et finisse à la date butoir. */
+function allocate(rem,left){
+ const items=[];let guard=0;
+ while(left>0&&guard++<400){
+  let best=-1,bf=0;
+  for(let s=0;s<9;s++){const r=rem[s].reduce((a,b)=>a+b,0);if(r<=0)continue;const f=r/TOT[s];if(f>bf+1e-9){bf=f;best=s}}
+  if(best<0)break;
+  const c=rem[best].findIndex(x=>x>0),n=Math.min(2,rem[best][c],left);
+  items.push({type:"study",subject:best,ch:c,blocks:n,minutes:n*BLOCK,done:false});
+  rem[best][c]-=n;left-=n;
+ }
+ return items;
+}
 function makePlan(){
- const dates=datesForPlan(),today=keyDate(new Date()),plan=[];
- const units=state.progress.map(v=>Math.ceil(Math.max(0,100-v)/STEP));
- let cursor=0;
+ const dates=datesForPlan(),today=keyDate(new Date()),plan=[],rem=remaining();
  dates.forEach(d=>{
   const k=keyDate(d);
   if(k===today&&state.todayPlan&&state.todayPlan.date===today){
    const items=state.todayPlan.items.map(x=>({...x}));
-   items.forEach(x=>{if(!x.done)units[x.subject]=Math.max(0,units[x.subject]-x.blocks)});
-   plan.push({date:k,items});return;
+   items.forEach(x=>{if(x.type==="study"&&!x.done)rem[x.subject][x.ch]=Math.max(0,rem[x.subject][x.ch]-x.blocks)});
+   plan.push({date:k,items,reserve:0});return;
   }
-  let left=blocksPerDay(),items=[],guard=0;
-  while(left>0&&guard++<200){
-   let idx=-1;
-   for(let j=0;j<9;j++){const n=(cursor+j)%9;if(units[n]>0){idx=n;break}}
-   if(idx<0)break;
-   const n=Math.min(2,units[idx],left);
-   items.push({subject:idx,blocks:n,minutes:n*BLOCK,done:false});
-   units[idx]-=n;left-=n;cursor=(idx+1)%9;
-  }
-  if(items.length)plan.push({date:k,items});
+  const cap=dayBlocks(d),items=allocate(rem,newCap(cap));
+  if(items.length)plan.push({date:k,items,reserve:cap-newCap(cap)});
  });
+ plan.leftover=rem.reduce((a,r)=>a+r.reduce((x,y)=>x+y,0),0);
  return plan;
 }
+function dueReviews(today){
+ const out=[];
+ for(const key in state.fin){
+  const f=state.fin[key];if(!f||f.r>=INTERVALS.length)continue;
+  const p=key.split(".").map(Number),s=p[0],c=p[1];if(!CH[s]||!CH[s][c])continue;
+  const base=parseDate(f.d);if(!base)continue;
+  const due=keyDate(addDays(base,INTERVALS[f.r]));
+  if(due<=today)out.push({s,c,due});
+ }
+ return out.sort((a,b)=>a.due<b.due?-1:1);
+}
 function buildToday(keepDone){
- const today=keyDate(new Date());
+ const now=new Date(),today=keyDate(now);
  const prev=(state.todayPlan&&state.todayPlan.date===today)?state.todayPlan.items:[];
  const items=keepDone?prev.filter(x=>x.done).map(x=>({...x})):[];
  state.todayPlan=null;
- const entry=makePlan().find(x=>x.date===today);
- let used=items.reduce((a,x)=>a+x.blocks,0);
- if(entry)entry.items.forEach(x=>{if(used+x.blocks<=blocksPerDay()){items.push(x);used+=x.blocks}});
+ const end=parseDate(state.deadline),cap=dayBlocks(now);
+ if(cap>0&&end&&end>=todayStart()){
+  let left=cap-items.reduce((a,x)=>a+x.blocks,0);
+  const taken=new Set(items.filter(x=>x.type==="review").map(x=>x.subject+"."+x.ch));
+  const due=dueReviews(today).filter(r=>!taken.has(r.s+"."+r.c));
+  const addReview=r=>{items.push({type:"review",subject:r.s,ch:r.c,blocks:1,minutes:BLOCK,done:false});left--};
+  const reserve=Math.max(0,cap-newCap(cap));
+  let nrev=0;while(due.length&&nrev<reserve&&left>0){addReview(due.shift());nrev++}
+  const study=allocate(remaining(),left);
+  study.forEach(x=>{items.push(x);left-=x.blocks});
+  while(due.length&&left>0)addReview(due.shift());
+ }
  state.todayPlan={date:today,items};
+ recordToday();
 }
 function ensureToday(){
  if(!state.deadline)return;
  const today=keyDate(new Date());
  if(!state.todayPlan||state.todayPlan.date!==today)buildToday(false);
 }
+
+/* ---------- séances ---------- */
 function toggleItem(i,checked){
  const it=state.todayPlan&&state.todayPlan.items[i];
  if(!it||!!it.done===checked)return;
- const old=state.progress[it.subject];
- if(checked){const nv=Math.min(100,old+it.blocks*STEP);it.applied=nv-old;state.progress[it.subject]=nv}
- else{state.progress[it.subject]=Math.max(0,old-(it.applied||it.blocks*STEP));it.applied=0}
+ const key=it.subject+"."+it.ch,tot=CH[it.subject][it.ch].b,today=keyDate(new Date());
+ if(it.type==="review"){
+  if(checked){it.prev=state.fin[key]?{...state.fin[key]}:null;const f=state.fin[key]||{d:today,r:0};f.r=(f.r||0)+1;f.d=today;state.fin[key]=f}
+  else{if(it.prev)state.fin[key]={...it.prev};else delete state.fin[key]}
+ }else{
+  const old=state.done[key]||0;
+  if(checked){const nv=Math.min(tot,old+it.blocks);it.applied=nv-old;state.done[key]=nv;if(nv>=tot&&!state.fin[key]){state.fin[key]={d:today,r:0};it.fin=true}}
+  else{const nv=Math.max(0,old-(it.applied!==undefined?it.applied:it.blocks));if(nv>0)state.done[key]=nv;else delete state.done[key];it.applied=0;if(it.fin){delete state.fin[key];it.fin=false}}
+ }
  it.done=checked;
+ recordToday();
+}
+function setChapter(s,c,val){
+ const key=s+"."+c,today=keyDate(new Date());
+ if(val){state.done[key]=CH[s][c].b;if(!state.fin[key])state.fin[key]={d:today,r:0}}
+ else{delete state.done[key];delete state.fin[key]}
+}
+function recordToday(){
+ if(!state.deadline)return;
+ const t=keyDate(new Date()),it=(state.todayPlan&&state.todayPlan.date===t)?state.todayPlan.items:[];
+ const p=it.reduce((a,x)=>a+x.blocks,0),d=it.filter(x=>x.done).reduce((a,x)=>a+x.blocks,0);
+ state.history[t]={p,d,g:pct(),s:summarize(it)};
+ const keys=Object.keys(state.history);if(keys.length>400){keys.sort().slice(0,keys.length-400).forEach(k=>delete state.history[k])}
+}
+function streaks(){
+ const startS=parseDate(state.start)||todayStart(),t=todayStart(),tk=keyDate(t);
+ let cur=0,best=0,days=0;
+ for(let d=new Date(startS),n=0;d<=t&&n<500;d.setDate(d.getDate()+1),n++){
+  if(dayBlocks(d)===0)continue;
+  const k=keyDate(d),h=state.history[k];
+  if(h&&h.p===0)continue;
+  const ok=!!h&&h.d>=h.p;
+  if(ok){cur++;days++;best=Math.max(best,cur)}else if(k!==tk)cur=0;
+ }
+ return{cur,best,days};
+}
+function lateBlocks(){
+ if(!state.deadline||!state.start)return 0;
+ const t=todayStart(),st=parseDate(state.start);let late=0;
+ for(let i=14;i>=1;i--){
+  const d=addDays(t,-i);if(st&&d<st)continue;
+  const cap=dayBlocks(d);if(cap===0)continue;
+  const h=state.history[keyDate(d)],p=h?h.p:newCap(cap),dn=h?h.d:0;
+  late+=Math.max(0,p-dn);
+ }
+ return late;
 }
 
+/* ---------- chrono ---------- */
+let tickId=null,wl=null;
+const itemSig=it=>it.type+":"+it.subject+"."+it.ch;
+const fmtClock=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/60))+":"+pad(s%60)};
+async function lockScreen(){try{if(navigator.wakeLock&&!wl)wl=await navigator.wakeLock.request("screen")}catch(e){}}
+function releaseLock(){try{if(wl){wl.release();wl=null}}catch(e){wl=null}}
+function beep(){
+ try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(()=>{try{o.stop();c.close()}catch(e){}},600)}catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+}
+function startTimer(i){
+ if(state.timer){alert("Un chrono est déjà en cours.");return}
+ const it=state.todayPlan&&state.todayPlan.items[i];if(!it||it.done)return;
+ state.timer={date:state.todayPlan.date,sig:itemSig(it),endAt:Date.now()+it.minutes*60000,total:it.minutes};
+ persist();lockScreen();startTick();renderToday();renderTimer();
+}
+function cancelTimer(){state.timer=null;persist();stopTick();renderToday();renderTimer()}
+function startTick(){stopTick();tickId=setInterval(tick,1000);tick()}
+function stopTick(){if(tickId){clearInterval(tickId);tickId=null}releaseLock()}
+function tick(){
+ if(!state.timer){stopTick();return}
+ const left=state.timer.endAt-Date.now();
+ if(left<=0)finishTimer();else $("clock").textContent=fmtClock(left);
+}
+function finishTimer(){
+ const t=state.timer;state.timer=null;stopTick();
+ let ok=false;
+ if(t&&state.todayPlan&&state.todayPlan.date===t.date){
+  const idx=state.todayPlan.items.findIndex(x=>!x.done&&itemSig(x)===t.sig);
+  if(idx>=0){toggleItem(idx,true);ok=true}
+ }
+ renderAll();renderSubjects();beep();
+ if(ok)setTimeout(()=>alert("Séance terminée ✔ Elle est cochée automatiquement."),60);
+}
+function renderTimer(){
+ const t=state.timer,card=$("timerCard");
+ if(!t){card.hidden=true;return}
+ const it=state.todayPlan&&state.todayPlan.items.find(x=>itemSig(x)===t.sig);
+ card.hidden=false;
+ $("timerLabel").textContent=it?(SUBJECTS[it.subject][0]+" — "+chName(it)):"Séance";
+ $("clock").textContent=fmtClock(t.endAt-Date.now());
+}
+
+/* ---------- rendu ---------- */
+function renderDayGrid(){
+ $("dayGrid").innerHTML=DORDER.map(d=>{const cur=state.dayMinutes[d],opts=[...new Set([...MIN_OPTS,cur])].sort((a,b)=>a-b);return `<div class="dayrow"><span>${DNAMES[d]}</span><select data-dow="${d}" aria-label="Temps le ${DNAMES[d].toLowerCase()}">${opts.map(o=>`<option value="${o}" ${o===cur?"selected":""}>${fmtMin(o)}</option>`).join("")}</select></div>`}).join("");
+}
 function renderSubjects(){
- $("subjectList").innerHTML=SUBJECTS.map((s,i)=>`<div class="subject"><div class="subject-head"><div><div class="subject-name">${i+1}. ${s[0]}</div><div class="subject-en">${s[1]}</div></div><span class="pct" id="pct${i}">${state.progress[i]}%</span></div><input type="range" min="0" max="100" step="5" value="${state.progress[i]}" data-index="${i}" aria-label="Progression ${s[0]}"></div>`).join("");
- $("subjectList").querySelectorAll("input").forEach(el=>el.addEventListener("input",e=>{const i=+e.target.dataset.index;state.progress[i]=+e.target.value;$("pct"+i).textContent=e.target.value+"%";updateStats()}));
+ $("subjectList").innerHTML=SUBJECTS.map((sub,s)=>{
+  const p=subjPct(s),rest=TOT[s]-doneIn(s);
+  const chaps=CH[s].map((c,i)=>{const dn=Math.min(c.b,state.done[s+"."+i]||0),full=dn>=c.b;return `<label class="chap"><input type="checkbox" data-s="${s}" data-c="${i}" ${full?"checked":""}><span><b>${c.n}</b><small>${full?"Terminé":(dn>0?(dn*BLOCK)+" / "+(c.b*BLOCK)+" min":(c.b*BLOCK)+" min")}</small></span></label>`}).join("");
+  return `<details class="subj" data-s="${s}" ${openSet.has(s)?"open":""}><summary><div class="subject-head"><div><div class="subject-name">${s+1}. ${sub[0]}</div><div class="subject-en">${sub[1]} • ${rest?fmtH(rest)+" restantes":"terminée"}</div></div><span class="pct">${p}%</span></div><div class="progress thin"><div class="bar" style="width:${p}%"></div></div></summary><div class="chaps">${chaps}</div></details>`;
+ }).join("");
+}
+function taskHTML(it,i){
+ const done=!!it.done,rev=it.type==="review";
+ return `<div class="task"><input type="checkbox" data-i="${i}" ${done?"checked":""} aria-label="Séance terminée"><div class="txt"><strong style="${done?"color:var(--green);text-decoration:line-through":""}">${rev?"↻ ":""}${chName(it)}</strong><small>${SUBJECTS[it.subject][0]} • ${it.minutes} minutes</small><span class="tag ${rev?"rev":""}">${done?"Séance terminée":(rev?"Révision espacée":"À étudier")}</span></div>${done?"":`<button class="play" data-play="${i}" aria-label="Lancer le chrono" ${state.timer?"disabled":""}>▶</button>`}</div>`;
 }
 function renderToday(){
- const now=new Date();$("dateLabel").textContent=labelDate(now);const el=$("todayTasks");
- if(!state.deadline){el.innerHTML='<div class="empty"><b>Bienvenue dans PPL Study</b>Configure ta date butoir et tes disponibilités dans l’onglet Objectif.</div>';return}
+ $("dateLabel").textContent=labelDate(new Date());const el=$("todayTasks");
+ if(!state.deadline){el.innerHTML='<div class="empty"><b>Bienvenue dans PPL Study</b>Configure ta date butoir et ton temps de révision dans l’onglet Objectif.</div>';return}
  ensureToday();
  const items=state.todayPlan?state.todayPlan.items:[];
- if(!items.length){el.innerHTML='<div class="empty"><b>Aucune séance prévue aujourd’hui</b>Vérifie tes jours de révision ou profite de ta journée sans séance.</div>';return}
- const allDone=items.every(x=>x.done);
- el.innerHTML=items.map((it,i)=>{const done=!!it.done;return `<div class="task"><input type="checkbox" data-i="${i}" ${done?"checked":""}><div><strong style="${done?"color:#198a69;text-decoration:line-through":""}">${SUBJECTS[it.subject][0]}</strong><small>${SUBJECTS[it.subject][1]} • ${it.minutes} minutes</small><span class="tag">${done?"Séance terminée":"À réviser"}</span></div></div>`}).join("")+(allDone?'<div class="info">Bravo, tu as terminé toutes tes séances du jour. À demain !</div>':"");
- el.querySelectorAll("input").forEach(box=>box.addEventListener("change",e=>{toggleItem(+e.target.dataset.i,e.target.checked);renderAll();renderSubjects()}));
+ if(!items.length){
+  el.innerHTML=remainingBlocks()===0?'<div class="empty"><b>Programme terminé</b>Tous les chapitres sont validés. Les révisions espacées continueront de te rappeler les points à entretenir.</div>':'<div class="empty"><b>Aucune séance prévue aujourd’hui</b>Vérifie tes jours de révision ou profite de ta journée sans séance.</div>';
+  return;
+ }
+ el.innerHTML=items.map(taskHTML).join("")+(items.every(x=>x.done)?'<div class="info">Bravo, tu as terminé toutes tes séances du jour. À demain !</div>':"");
+}
+const SHORT=["Droit","Aéronef","Perf.","Fact. hum.","Météo","Navigation","Procédures","Principes","Comms"];
+let calMonth=new Date(todayStart().getFullYear(),todayStart().getMonth(),1),selDay=keyDate(new Date());
+function summarize(items){const m={};items.forEach(x=>{m[x.subject]=(m[x.subject]||0)+x.blocks});return Object.keys(m).map(k=>[+k,m[k]]).sort((a,b)=>b[1]-a[1])}
+function stripes(sum){
+ if(sum.length===1)return "var(--c"+sum[0][0]+")";
+ const tot=sum.reduce((a,x)=>a+x[1],0);let acc=0;
+ return "linear-gradient(90deg,"+sum.map(x=>{const a=acc/tot*100;acc+=x[1];return "var(--c"+x[0]+") "+a.toFixed(1)+"% "+(acc/tot*100).toFixed(1)+"%"}).join(",")+")";
+}
+function dayData(k,pm,tk){
+ if(k===tk){const it=(state.todayPlan&&state.todayPlan.date===tk)?state.todayPlan.items:[];return{kind:"today",items:it,sum:summarize(it)}}
+ if(k>tk){const e=pm[k];return{kind:"future",items:e?e.items:[],sum:e?summarize(e.items):[]}}
+ const h=state.history[k];return{kind:"past",items:[],sum:(h&&Array.isArray(h.s))?h.s:[],h}
+}
+function renderCalendar(){
+ const y=calMonth.getFullYear(),m=calMonth.getMonth(),tk=keyDate(new Date()),pm={};
+ makePlan().forEach(e=>{pm[e.date]=e});
+ $("calTitle").textContent=calMonth.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ const lead=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ let h=["L","M","M","J","V","S","D"].map(x=>`<div class="wd">${x}</div>`).join("");
+ for(let i=0;i<lead;i++)h+="<div></div>";
+ for(let d=1;d<=days;d++){
+  const k=y+"-"+pad(m+1)+"-"+pad(d),info=dayData(k,pm,tk),has=info.sum.length>0,cls=["d"];
+  if(has)cls.push("has");if(k===tk)cls.push("today");if(k===selDay)cls.push("sel");
+  let badge="";
+  if(info.kind==="past"&&info.h&&info.h.p>0){if(info.h.d>=info.h.p)badge='<i class="ok">✓</i>';else cls.push("miss")}
+  if(info.kind==="today"&&info.items.length&&info.items.every(x=>x.done))badge='<i class="ok">✓</i>';
+  if(k===state.deadline)badge+='<i class="fl">🏁</i>';
+  h+=`<button class="${cls.join(" ")}" data-k="${k}" style="${has?"background:"+stripes(info.sum):""}" aria-label="${labelDate(new Date(y,m,d))}"><span class="n">${d}</span>${badge}</button>`;
+ }
+ $("calGrid").innerHTML=h;
+ $("calLegend").innerHTML=SHORT.map((n,i)=>`<span><i class="dot" style="background:var(--c${i})"></i>${n}</span>`).join("");
+ const info=dayData(selDay,pm,tk),sd=parseDate(selDay);let body="";
+ if(info.kind==="past"){
+  const hh=info.h;
+  body=hh&&hh.p>0?`<p class="sub" style="margin:0 0 4px">${hh.d*BLOCK} / ${hh.p*BLOCK} min faites</p>`+info.sum.map(x=>`<div class="drow"><i class="dot" style="background:var(--c${x[0]})"></i><div><b>${SUBJECTS[x[0]][0]}</b><small>${x[1]*BLOCK} min prévues</small></div></div>`).join(""):'<p class="sub">Aucune séance enregistrée ce jour-là.</p>';
+ }else{
+  body=info.items.length?info.items.map(x=>`<div class="drow"><i class="dot" style="background:var(--c${x.subject})"></i><div><b>${x.type==="review"?"↻ ":""}${chName(x)}</b><small>${SUBJECTS[x.subject][0]} • ${x.minutes} min${x.done?" • fait":""}</small></div></div>`).join(""):'<p class="sub">Pas de séance prévue ce jour-là.</p>';
+ }
+ $("dayDetail").innerHTML=`<h3>${labelDate(sd)}${selDay===state.deadline?" 🏁 date butoir":""}</h3>`+body;
 }
 function renderPlan(){
- const p=makePlan();$("planSubtitle").textContent=state.deadline?"Jusqu'au "+parseDate(state.deadline).toLocaleDateString("fr-FR")+". Programme indicatif, recalculable à tout moment.":"Configure ton objectif pour créer ton planning.";
+ renderCalendar();
+ const p=makePlan();$("planSubtitle").textContent=state.deadline?"Jusqu'au "+parseDate(state.deadline).toLocaleDateString("fr-FR")+". Programme indicatif, recalculé à chaque changement.":"Configure ton objectif pour créer ton planning.";
  if(!state.deadline){$("schedule").innerHTML='<div class="empty"><b>Pas encore de planning</b>Commence par définir ton objectif.</div>';return}
  if(!p.length){$("schedule").innerHTML='<div class="empty"><b>Aucune séance disponible</b>Vérifie la date butoir et tes jours de révision.</div>';return}
- $("schedule").innerHTML=p.slice(0,60).map(d=>`<div class="daybox"><h3><span>${labelDate(parseDate(d.date))}</span><span>${d.items.reduce((a,x)=>a+x.minutes,0)} min</span></h3>${d.items.map(x=>`<p>${x.done?"✓":"•"} ${SUBJECTS[x.subject][0]} — ${x.minutes} min</p>`).join("")}</div>`).join("")+(p.length>60?`<p class="sub">Affichage des 60 premiers jours sur ${p.length} jours planifiés.</p>`:"");
+ $("schedule").innerHTML=p.slice(0,60).map(d=>`<div class="daybox"><h3><span>${labelDate(parseDate(d.date))}</span><span>${d.items.reduce((a,x)=>a+x.minutes,0)} min</span></h3>${d.items.map(x=>`<p>${x.done?"✓":(x.type==="review"?"↻":"•")} ${SUBJECTS[x.subject][0]} — ${chName(x)} (${x.minutes} min)</p>`).join("")}${d.reserve>0?`<p class="rsv">≈ ${d.reserve*BLOCK} min réservées aux révisions espacées</p>`:""}</div>`).join("")+(p.length>60?`<p class="sub">Affichage des 60 premiers jours sur ${p.length} jours planifiés.</p>`:"");
+}
+function renderAlerts(){
+ let h="";
+ if(state.deadline){
+  const plan=makePlan();
+  if(plan.leftover>0)h+=`<div class="notice">À ce rythme, il manque environ <b>${fmtH(plan.leftover)}</b> pour tout finir avant ta date butoir, en gardant environ 20 % de ton temps pour les révisions espacées. Ajoute du temps par jour ou repousse la date.</div>`;
+  const late=lateBlocks();
+  if(late>0)h+=`<div class="notice">Retard sur les 14 derniers jours : ${late} bloc${late>1?"s":""} de 15 min non faits (≈ ${fmtH(late)}). Le reste est déjà réparti sur tes prochains jours.</div>`;
+  const base=parseDate(state.lastExport||state.start);
+  if(base&&Math.round((todayStart()-base)/86400000)>=14)h+='<div class="info">Ça fait plus de 2 semaines sans sauvegarde de tes données. <button class="btn alt" id="backupNow" style="margin-top:8px">Exporter maintenant</button></div>';
+ }
+ $("alerts").innerHTML=h;
 }
 function updateStats(){
- const v=pct();$("heroProgress").textContent=v+"%";$("overallText").textContent=v+"%";$("overallBar").style.width=v+"%";$("leftSubjects").textContent=state.progress.filter(x=>x<100).length;
- const end=parseDate(state.deadline),today=new Date();today.setHours(0,0,0,0);$("heroDays").textContent=end?Math.max(0,Math.ceil((end-today)/86400000)):"—";$("heroMinutes").textContent=state.deadline?state.minutes:"—";$("sessionCount").textContent=makePlan().length;
+ const v=pct(),end=parseDate(state.deadline),today=todayStart();
+ $("heroProgress").textContent=v+"%";$("overallText").textContent=v+"%";$("overallBar").style.width=v+"%";
+ $("leftSubjects").textContent=SUBJECTS.filter((x,s)=>subjPct(s)<100).length;
+ $("hoursLeft").textContent=remainingBlocks()?fmtH(remainingBlocks()):"Terminé";
+ $("heroDays").textContent=end?Math.max(0,Math.ceil((end-today)/86400000)):"—";
+ $("heroStreak").textContent=streaks().cur;
+ $("lastExportLabel").textContent=state.lastExport?"Dernière sauvegarde : "+parseDate(state.lastExport).toLocaleDateString("fr-FR"):"Aucune sauvegarde exportée pour l'instant.";
 }
-function syncForm(){$("deadline").value=state.deadline;$("minutes").value=state.minutes;$("minutesValue").textContent=state.minutes;$("reminderTime").value=state.reminder;document.querySelectorAll(".days input").forEach(x=>x.checked=state.days.includes(+x.value))}
-function renderAll(){renderToday();renderPlan();updateStats();persist()}
+function lineChartSVG(){
+ const pts=Object.keys(state.history).filter(k=>typeof state.history[k].g==="number"&&parseDate(k)).sort().map(k=>({t:parseDate(k).getTime(),g:state.history[k].g}));
+ const end=parseDate(state.deadline);
+ if(pts.length<2||!end)return '<div class="empty"><b>Pas encore de courbe</b>Elle apparaît après deux jours d’utilisation.</div>';
+ const t0=pts[0].t,t1=Math.max(end.getTime(),pts[pts.length-1].t+86400000),W=320,H=150,L=26,B=22,T=8,R=8;
+ const x=t=>(L+(t-t0)/(t1-t0)*(W-L-R)).toFixed(1),y=g=>(T+(100-g)/100*(H-T-B)).toFixed(1);
+ const fd=t=>new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+ const grid=[0,50,100].map(g=>`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}"/><text x="${L-4}" y="${+y(g)+3}" text-anchor="end">${g}%</text>`).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Courbe de progression comparée à la trajectoire visée">${grid}<line class="tgt" x1="${x(t0)}" y1="${y(pts[0].g)}" x2="${x(t1)}" y2="${y(100)}"/><polyline class="act" points="${pts.map(p=>x(p.t)+","+y(p.g)).join(" ")}"/><text x="${L}" y="${H-6}">${fd(t0)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${fd(t1)}</text></svg>`;
+}
+function barChartSVG(){
+ const t=todayStart(),days=[];for(let i=13;i>=0;i--)days.push(addDays(t,-i));
+ const rows=days.map(d=>{const h=state.history[keyDate(d)];return{d,p:h?h.p*BLOCK:0,m:h?h.d*BLOCK:0}});
+ const max=Math.max(60,...rows.map(r=>Math.max(r.p,r.m))),W=320,H=130,L=6,B=18,T=6,bw=(W-L*2)/14;
+ const bars=rows.map((r,i)=>{const x=L+i*bw+3,w=bw-6,ph=(H-T-B)*r.p/max,mh=(H-T-B)*r.m/max;return `<rect class="bp" x="${x.toFixed(1)}" y="${(H-B-ph).toFixed(1)}" width="${w.toFixed(1)}" height="${ph.toFixed(1)}" rx="2"/><rect class="bd" x="${x.toFixed(1)}" y="${(H-B-mh).toFixed(1)}" width="${w.toFixed(1)}" height="${mh.toFixed(1)}" rx="2"/><text x="${(x+w/2).toFixed(1)}" y="${H-5}" text-anchor="middle">${"DLMMJVS"[r.d.getDay()]}</text>`}).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Temps révisé sur 14 jours">${bars}</svg>`;
+}
+function renderStats(){
+ const s=streaks();let totalBlocks=0;for(const k in state.history)totalBlocks+=state.history[k].d||0;
+ $("stCur").textContent=s.cur;$("stBest").textContent=s.best;$("stHours").textContent=fmtH(totalBlocks);$("stSessions").textContent=s.days;
+ $("lineChart").innerHTML=lineChartSVG();$("barChart").innerHTML=barChartSVG();
+ $("subjectBars").innerHTML=SUBJECTS.map((sub,i)=>{const p=subjPct(i);return `<div class="sbar"><div class="subject-head"><span class="subject-name">${sub[0]}</span><span class="pct">${p}%</span></div><div class="progress thin"><div class="bar" style="width:${p}%"></div></div></div>`}).join("");
+}
+function syncForm(){$("deadline").value=state.deadline;$("reminderTime").value=state.reminder;$("themeSel").value=state.theme;renderDayGrid()}
+function renderAll(){
+ renderToday();recordToday();renderPlan();updateStats();renderStats();renderAlerts();renderTimer();persist();
+}
 
-/* Rappel : fichier calendrier (.ics) avec événement récurrent + alarme, géré par l'app Calendrier d'iOS */
+/* ---------- rappel calendrier (.ics) ---------- */
 const icsEsc=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
 const fmtLocal=(d,h,m)=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(h)+pad(m)+"00";
 function buildICS(){
  const end=parseDate(state.deadline);if(!end)return null;
- const [h,m]=(state.reminder||"18:00").split(":").map(Number);
- const now=new Date(),start=new Date();start.setHours(0,0,0,0);
- let first=null;
- for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
-  if(!state.days.includes(d.getDay()))continue;
-  const at=new Date(d);at.setHours(h,m,0,0);
-  if(at>now){first=new Date(d);break}
+ const hm=(state.reminder||"18:00").split(":").map(Number),h=hm[0],m=hm[1];
+ const now=new Date(),names=["SU","MO","TU","WE","TH","FR","SA"],ev=[];
+ const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z"),seq=Math.floor(Date.now()/1000);
+ for(let dow=0;dow<7;dow++){
+  const mins=state.dayMinutes[dow];if(!(mins>0))continue;
+  let first=null;
+  for(let d=todayStart();d<=end;d.setDate(d.getDate()+1)){if(d.getDay()!==dow)continue;const at=new Date(d);at.setHours(h,m,0,0);if(at>now){first=new Date(d);break}}
+  if(!first)continue;
+  const endAt=new Date(first);endAt.setHours(h,m+mins,0,0);
+  ev.push("BEGIN:VEVENT","UID:ppl-study-"+names[dow]+"@ppl-study","SEQUENCE:"+seq,"DTSTAMP:"+stamp,"DTSTART:"+fmtLocal(first,h,m),"DTEND:"+fmtLocal(endAt,endAt.getHours(),endAt.getMinutes()),"RRULE:FREQ=WEEKLY;BYDAY="+names[dow]+";UNTIL="+fmtLocal(end,23,59),"SUMMARY:"+icsEsc("✈ Révision PPL"),"DESCRIPTION:"+icsEsc("Ouvre PPL Study pour ta séance du jour."),"BEGIN:VALARM","TRIGGER:PT0S","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("Révision PPL"),"END:VALARM","END:VEVENT");
  }
- if(!first)return null;
- const names=["SU","MO","TU","WE","TH","FR","SA"];
- const byday=state.days.map(x=>names[x]).join(",");
- const endAt=new Date(first);endAt.setHours(h,m+state.minutes,0,0);
- const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
- return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PPL Study//FR","CALSCALE:GREGORIAN","BEGIN:VEVENT",
-  "UID:ppl-study-"+Date.now()+"@ppl-study","DTSTAMP:"+stamp,
-  "DTSTART:"+fmtLocal(first,h,m),"DTEND:"+fmtLocal(endAt,endAt.getHours(),endAt.getMinutes()),
-  "RRULE:FREQ=WEEKLY;BYDAY="+byday+";UNTIL="+fmtLocal(end,23,59),
-  "SUMMARY:"+icsEsc("✈ Révision PPL"),"DESCRIPTION:"+icsEsc("Ouvre PPL Study pour ta séance du jour."),
-  "BEGIN:VALARM","TRIGGER:PT0S","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("Révision PPL"),"END:VALARM",
-  "END:VEVENT","END:VCALENDAR"].join("\r\n");
+ if(!ev.length)return null;
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PPL Study//FR","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
+}
+async function shareOrDownload(file){
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:file.name});return true}}catch(e){if(e&&e.name==="AbortError")return false}
+ const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);return true;
 }
 async function exportICS(){
- if(!state.deadline||!state.days.length){alert("Configure d'abord ta date butoir et tes jours, puis enregistre ton objectif.");return}
+ if(!state.deadline){alert("Configure d'abord ta date butoir et tes jours, puis enregistre ton objectif.");return}
  state.reminder=$("reminderTime").value||state.reminder;persist();
  const ics=buildICS();
  if(!ics){alert("Aucun rappel à venir avant ta date butoir.");return}
- const file=new File([ics],"ppl-study-rappel.ics",{type:"text/calendar"});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Rappel PPL Study"});return}}catch(e){if(e&&e.name==="AbortError")return}
- const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ await shareOrDownload(new File([ics],"ppl-study-rappel.ics",{type:"text/calendar"}));
+}
+async function exportData(){
+ const ok=await shareOrDownload(new File([JSON.stringify(state,null,2)],"ppl-study-sauvegarde.json",{type:"application/json"}));
+ if(ok){state.lastExport=keyDate(new Date());renderAll()}
 }
 
+/* ---------- événements ---------- */
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
-$("minutes").addEventListener("input",e=>$("minutesValue").textContent=e.target.value);
+$("todayTasks").addEventListener("change",e=>{const t=e.target;if(t.dataset.i===undefined)return;toggleItem(+t.dataset.i,t.checked);renderAll();renderSubjects()});
+$("todayTasks").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(b)startTimer(+b.dataset.play)});
+$("timerCancel").addEventListener("click",()=>{if(confirm("Arrêter le chrono sans valider la séance ?"))cancelTimer()});
+$("calPrev").addEventListener("click",()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCalendar()});
+$("calNext").addEventListener("click",()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);renderCalendar()});
+$("calGrid").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){selDay=b.dataset.k;renderCalendar()}});
+$("alerts").addEventListener("click",e=>{if(e.target.id==="backupNow")exportData()});
+$("subjectList").addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.s!==undefined){const s=+d.dataset.s;if(d.open)openSet.add(s);else openSet.delete(s)}},true);
+$("subjectList").addEventListener("change",e=>{const t=e.target;if(t.dataset.s===undefined)return;setChapter(+t.dataset.s,+t.dataset.c,t.checked);if(state.deadline)buildToday(true);renderAll();renderSubjects()});
 $("saveGoal").addEventListener("click",()=>{
- const deadline=$("deadline").value,days=[...document.querySelectorAll(".days input:checked")].map(x=>+x.value),minutes=+$("minutes").value;
+ const deadline=$("deadline").value,mins=[0,0,0,0,0,0,0];
+ document.querySelectorAll("#dayGrid select").forEach(s=>{mins[+s.dataset.dow]=+s.value});
  if(!deadline)return alert("Choisis une date butoir.");
- if(!days.length)return alert("Choisis au moins un jour de révision.");
- const end=parseDate(deadline),today=new Date();today.setHours(0,0,0,0);
- if(end<today)return alert("La date butoir doit être aujourd'hui ou dans le futur.");
- state.deadline=deadline;state.days=days;state.minutes=minutes;state.reminder=$("reminderTime").value||state.reminder;
- buildToday(true);renderAll();renderSubjects();
+ if(!mins.some(x=>x>0))return alert("Choisis au moins un jour avec du temps de révision.");
+ const end=parseDate(deadline);if(!end||end<todayStart())return alert("La date butoir doit être aujourd'hui ou dans le futur.");
+ state.deadline=deadline;state.dayMinutes=mins;state.reminder=$("reminderTime").value||state.reminder;
+ if(!state.start)state.start=keyDate(new Date());
+ buildToday(true);renderAll();renderSubjects();renderDayGrid();
  alert("Objectif enregistré. Ton planning est prêt.");document.querySelector('[data-tab="today"]').click();
 });
-$("saveSubjects").addEventListener("click",()=>{if(state.deadline)buildToday(true);renderAll();alert("Progression enregistrée sur cet appareil.")});
 $("rebuild").addEventListener("click",()=>{if(state.deadline)buildToday(true);renderAll();alert("Planning recalculé avec ton avancement actuel.")});
 $("reminderTime").addEventListener("change",e=>{state.reminder=e.target.value;persist()});
 $("icsBtn").addEventListener("click",exportICS);
-$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ppl-study-sauvegarde.json";a.click();URL.revokeObjectURL(url)});
+$("themeSel").addEventListener("change",e=>{state.theme=e.target.value;applyTheme();persist()});
+$("exportBtn").addEventListener("click",exportData);
 $("importBtn").addEventListener("click",()=>$("importFile").click());
-$("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.progress)||v.progress.length!==9)throw Error();state={...defaults(),...v};sanitize();syncForm();renderSubjects();renderAll();alert("Sauvegarde importée.")}catch(err){alert("Fichier de sauvegarde invalide.")}e.target.value=""});
-$("resetBtn").addEventListener("click",()=>{if(confirm("Effacer tous tes réglages, progrès et séances cochées ? Cette action est irréversible sans sauvegarde.")){state=defaults();syncForm();renderSubjects();renderAll();alert("Données réinitialisées.")}});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderAll()});
-load();syncForm();renderSubjects();renderAll();
+$("importFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const v=JSON.parse(await f.text());
+  if(v&&Array.isArray(v.progress)&&v.progress.length===9)state=migrate(v);
+  else if(v&&v.done&&typeof v.done==="object"&&Array.isArray(v.dayMinutes)){state={...defaults(),...v};state.chv=v.chv}
+  else throw Error();
+  sanitize();state.timer=null;stopTick();applyTheme();syncForm();renderSubjects();renderAll();alert("Sauvegarde importée.");
+ }catch(err){alert("Fichier de sauvegarde invalide.")}
+ e.target.value="";
+});
+$("resetBtn").addEventListener("click",()=>{if(confirm("Effacer tous tes réglages, progrès et séances cochées ? Cette action est irréversible sans sauvegarde.")){stopTick();state=defaults();applyTheme();syncForm();renderSubjects();renderAll();alert("Données réinitialisées.")}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderAll();if(state.timer){lockScreen();tick()}}});
+if(window.matchMedia)try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(state.theme==="auto")applyTheme()})}catch(e){}
+
+load();applyTheme();syncForm();renderSubjects();renderAll();
+if(state.timer){if(state.timer.endAt<=Date.now())finishTimer();else{lockScreen();startTick()}}
 if("serviceWorker"in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
 </body></html>
