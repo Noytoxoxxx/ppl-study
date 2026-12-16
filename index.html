@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PPL Study">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>PPL Study</title>
+<style>
+:root{color-scheme:light;--navy:#10243b;--blue:#36a9d6;--pale:#e8f7fd;--ink:#17283b;--muted:#718096;--bg:#f2f6fa;--line:#e4ebf2;--white:#fff;--green:#198a69;--red:#b94d48;--shadow:0 10px 28px rgba(20,42,68,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:0 15px}
+header{margin:0 -15px 16px;padding:calc(18px + env(safe-area-inset-top)) 19px 22px;background:linear-gradient(140deg,#10243b,#1b4264);color:#fff;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:17px;font-weight:900;letter-spacing:1.4px}.brand span{color:#62c8ee}.chip{font-size:10px;border:1px solid #ffffff3d;color:#d5eaf5;padding:5px 9px;border-radius:30px}
+header h1{font-size:27px;line-height:1.13;margin:23px 0 7px}header p{font-size:13px;color:#c3d5e4;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff12;border:1px solid #ffffff1b;border-radius:13px;padding:10px}.stat b{font-size:19px;display:block}.stat small{font-size:10px;color:#c3d5e4}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.tab{border:1px solid var(--line);background:#fff;color:#5f7084;border-radius:11px;padding:9px 12px;white-space:nowrap;font-size:12px;font-weight:750}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.25px;color:#586b80;margin-bottom:7px}.field{margin-bottom:15px}input[type=date],input[type=time],input[type=number],select{width:100%;border:1px solid #dce5ee;border-radius:10px;padding:11px;background:#fbfdff;color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{display:block;text-align:center;padding:9px 0;border:1px solid #dfe7ef;border-radius:9px;background:#f8fafc;color:#607187;font-size:10px}.day input{display:none}.day:has(input:checked){background:var(--navy);color:white;border-color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--blue)}.range-line{display:flex;justify-content:space-between;align-items:center}.value{font-weight:850;color:#1686b6}
+.btn{border:0;border-radius:11px;background:var(--navy);color:white;padding:12px 15px;font-weight:800;width:100%}.btn.alt{background:var(--pale);color:#126b91}.btn.outline{background:#fff;color:#506176;border:1px solid var(--line)}.btn.danger{background:#fff0ef;color:var(--red)}
+.progress{height:8px;background:#edf2f6;border-radius:20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#249bcf,#69c9eb);border-radius:20px;transition:width .2s}
+.subject{padding:12px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0}.subject-head{display:flex;justify-content:space-between;gap:10px}.subject-name{font-size:13px;font-weight:800}.subject-en{font-size:10px;color:var(--muted);margin-top:2px}.pct{font-size:12px;font-weight:850;color:#1686b6}
+.task{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--green);flex:none}.task strong{font-size:13px}.task small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tag{display:inline-block;background:var(--pale);color:#16749b;border-radius:6px;padding:3px 7px;font-size:10px;margin-top:5px;font-weight:750}
+.notice{padding:11px 12px;background:#fff8e9;border:1px solid #f1e2c2;color:#7a5a27;border-radius:11px;font-size:11px;margin-bottom:12px}.info{padding:11px 12px;background:#eef7ff;border:1px solid #d7eafa;color:#315d7b;border-radius:11px;font-size:11px;margin:10px 0}.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}.kpi{background:#f6f9fc;border-radius:11px;padding:11px}.kpi b{font-size:19px;display:block}.kpi span{font-size:10px;color:var(--muted)}
+.daybox{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.daybox h3{display:flex;justify-content:space-between;font-size:12px;margin:0 0 7px}.daybox p{font-size:11px;color:#56677b;margin:5px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:130px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 15px calc(10px + env(safe-area-inset-bottom));text-align:center;z-index:5}.bottom small{font-size:10px;color:#7d8a99}
+footer{text-align:center;color:#8a97a6;font-size:10px;padding:10px 0 20px}
+@media(min-width:650px){header{margin-top:14px;border-radius:23px}.app{padding:0 22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div class="brand">✈ PPL <span>STUDY</span></div><div class="chip">STUDY PLANNER</div></div>
+ <h1>Ta théorie.<br>Ton rythme. Ton objectif.</h1>
+ <p>Ton programme de révision PPL, adapté à tes disponibilités.</p>
+ <div class="stats"><div class="stat"><b id="heroProgress">0%</b><small>Progression</small></div><div class="stat"><b id="heroDays">—</b><small>Jours restants</small></div><div class="stat"><b id="heroMinutes">—</b><small>Min / jour</small></div></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="today">Aujourd'hui</button><button class="tab" data-tab="goal">Objectif</button><button class="tab" data-tab="subjects">Matières</button><button class="tab" data-tab="plan">Planning</button><button class="tab" data-tab="data">Données</button>
+</nav>
+<section class="panel active" id="today">
+ <div class="card"><h2>Ta mission du jour</h2><p class="sub" id="dateLabel"></p><div id="todayTasks"></div></div>
+ <div class="card"><h2>Vue d'ensemble</h2><p class="sub">Ton avancement vers la fin de ta théorie.</p><div class="range-line"><span style="font-size:11px;color:var(--muted)">Progression globale</span><b class="value" id="overallText">0%</b></div><div class="progress"><div class="bar" id="overallBar" style="width:0%"></div></div><div class="kpis"><div class="kpi"><b id="leftSubjects">9</b><span>Matières non terminées</span></div><div class="kpi"><b id="sessionCount">0</b><span>Séances planifiées</span></div></div></div>
+ <div class="notice">Les séances proposées sont un outil d'organisation. Suis toujours le programme et les consignes de ton DTO / ATO et de tes supports PPL officiels.</div>
+</section>
+<section class="panel" id="goal">
+ <div class="card"><h2>Configure ton objectif</h2><p class="sub">L'application répartit les matières que tu n'as pas encore terminées jusqu'à ta date butoir.</p>
+ <div class="field"><label for="deadline">DATE À LAQUELLE TU VEUX AVOIR TERMINÉ</label><input id="deadline" type="date"></div>
+ <div class="field"><label>JOURS DE RÉVISION</label><div class="days"><label class="day"><input type="checkbox" value="1">Lun</label><label class="day"><input type="checkbox" value="2">Mar</label><label class="day"><input type="checkbox" value="3">Mer</label><label class="day"><input type="checkbox" value="4">Jeu</label><label class="day"><input type="checkbox" value="5">Ven</label><label class="day"><input type="checkbox" value="6">Sam</label><label class="day"><input type="checkbox" value="0">Dim</label></div></div>
+ <div class="field"><div class="range-line"><label for="minutes">TEMPS DE RÉVISION PAR JOUR</label><b class="value"><span id="minutesValue">60</span> min</b></div><input id="minutes" type="range" min="15" max="240" step="5" value="60"></div>
+ <button class="btn" id="saveGoal">Enregistrer et générer mon planning</button>
+ </div>
+ <div class="card"><h2>Rappel quotidien</h2><p class="sub">Choisis l'heure à laquelle tu souhaites être rappelé.</p><div class="field"><label for="reminderTime">HEURE DU RAPPEL</label><input id="reminderTime" type="time" value="18:00"></div><button class="btn alt" id="notifyBtn">Configurer les notifications</button><div class="info" id="notifyInfo">Sur iPhone, les notifications Push nécessitent l'installation sur l'écran d'accueil et un service Push configuré. Un simple site GitHub Pages ne peut pas programmer seul des notifications lorsque l'app est fermée.</div></div>
+</section>
+<section class="panel" id="subjects">
+ <div class="card"><h2>Ton bilan initial</h2><p class="sub">Renseigne ton niveau actuel pour chaque matière. Les curseurs sont modifiables à tout moment.</p><div id="subjectList"></div><button class="btn" id="saveSubjects" style="margin-top:12px">Enregistrer ma progression</button></div>
+</section>
+<section class="panel" id="plan"><div class="card"><h2>Planning prévisionnel</h2><p class="sub" id="planSubtitle">Basé sur tes réglages et ton avancement.</p><div id="schedule"></div><button class="btn alt" id="rebuild">Recalculer le planning</button></div></section>
+<section class="panel" id="data"><div class="card"><h2>Sauvegarde de tes données</h2><p class="sub">Tes données sont enregistrées sur cet appareil. Exporte régulièrement une copie pour éviter de les perdre si tu changes de téléphone ou de navigateur.</p><div class="actions"><button class="btn alt" id="exportBtn">Exporter ma sauvegarde</button><button class="btn outline" id="importBtn">Importer une sauvegarde</button><input id="importFile" type="file" accept="application/json" hidden></div><p style="font-size:11px;color:var(--muted);margin:12px 0 0">La sauvegarde contient tes réglages, tes progrès et tes séances cochées. Elle n'est pas envoyée sur un serveur.</p></div><div class="card"><h2>À propos</h2><p class="sub">PPL Study est un outil personnel de planification. Il ne constitue pas un cours agréé, ne valide aucune compétence et ne remplace pas les manuels, cours ou examens officiels.</p><button class="btn danger" id="resetBtn">Réinitialiser toutes mes données</button></div></section>
+<footer>PPL STUDY • Données stockées localement sur ton appareil.</footer>
+</div>
+<div class="bottom"><small>Installation iPhone : Safari → Partager → Sur l'écran d'accueil</small></div>
+<script>
+const SUBJECTS=[["Droit aérien","Air Law"],["Connaissance générale de l'aéronef","Aircraft General Knowledge"],["Performance et préparation du vol","Flight Performance & Planning"],["Facteurs humains","Human Performance"],["Météorologie","Meteorology"],["Navigation","Navigation"],["Procédures opérationnelles","Operational Procedures"],["Principes du vol","Principles of Flight"],["Communications","Communications"]];
+const STORE="ppl-study-v2";
+const defaults=()=>({deadline:"",days:[1,2,3,4,5],minutes:60,progress:Array(9).fill(0),completed:{},reminder:"18:00"});
+let state=defaults();
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch(e){return false}}
+function load(){try{const raw=localStorage.getItem(STORE);if(raw){const v=JSON.parse(raw);state={...defaults(),...v};if(!Array.isArray(state.progress)||state.progress.length!==9)state.progress=Array(9).fill(0);}}catch(e){state=defaults()}}
+const pad=n=>String(n).padStart(2,"0");
+function keyDate(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parseDate(s){if(!s)return null;const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function labelDate(d){return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+function pct(){return Math.round(state.progress.reduce((a,b)=>a+b,0)/9)}
+function datesForPlan(){if(!state.deadline||!state.days.length)return[];const start=new Date();start.setHours(0,0,0,0);const end=parseDate(state.deadline);if(!end||end<start)return[];const out=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){if(state.days.includes(d.getDay()))out.push(new Date(d));}return out}
+function makePlan(){
+ const dates=datesForPlan(), remaining=state.progress.map(v=>Math.max(0,100-v)), units=remaining.map(v=>Math.ceil(v/10)), plan=[];let cursor=0;
+ dates.forEach(d=>{let mins=state.minutes,items=[],guard=0;while(mins>0&&guard<9){let idx=-1;for(let k=0;k<9;k++){const n=(cursor+k)%9;if(units[n]>0){idx=n;cursor=(n+1)%9;break}}if(idx<0)break;const duration=Math.min(30,mins);items.push({subject:idx,minutes:duration});mins-=duration;units[idx]--;guard++;}if(items.length)plan.push({date:keyDate(d),items})});
+ return plan;
+}
+function renderSubjects(){
+ $("subjectList").innerHTML=SUBJECTS.map((s,i)=>`<div class="subject"><div class="subject-head"><div><div class="subject-name">${i+1}. ${s[0]}</div><div class="subject-en">${s[1]}</div></div><span class="pct" id="pct${i}">${state.progress[i]}%</span></div><input type="range" min="0" max="100" step="5" value="${state.progress[i]}" data-index="${i}" aria-label="Progression ${s[0]}"></div>`).join("");
+ $("subjectList").querySelectorAll("input").forEach(el=>el.addEventListener("input",e=>{const i=+e.target.dataset.index;state.progress[i]=+e.target.value;$("pct"+i).textContent=e.target.value+"%";updateStats()}));
+}
+function renderToday(){
+ const now=new Date(),today=keyDate(now);$("dateLabel").textContent=labelDate(now);
+ const entry=makePlan().find(x=>x.date===today),el=$("todayTasks");
+ if(!state.deadline){el.innerHTML='<div class="empty"><b>Bienvenue dans PPL Study</b>Configure ta date butoir et tes disponibilités dans l’onglet Objectif.</div>';return}
+ if(!entry){el.innerHTML='<div class="empty"><b>Aucune séance prévue aujourd’hui</b>Vérifie tes jours de révision ou profite de ta journée sans séance.</div>';return}
+ el.innerHTML=entry.items.map((it,i)=>{const id=today+"-"+i,done=!!state.completed[id];return `<div class="task"><input type="checkbox" data-id="${id}" ${done?"checked":""}><div><strong style="${done?"color:#198a69;text-decoration:line-through":""}">${SUBJECTS[it.subject][0]}</strong><small>${SUBJECTS[it.subject][1]} • ${it.minutes} minutes</small><span class="tag">${done?"Séance terminée":"À réviser"}</span></div></div>`}).join("");
+ el.querySelectorAll("input").forEach(box=>box.addEventListener("change",e=>{state.completed[e.target.dataset.id]=e.target.checked;persist();renderToday()}));
+}
+function renderPlan(){
+ const p=makePlan();$("planSubtitle").textContent=state.deadline?"Jusqu'au "+parseDate(state.deadline).toLocaleDateString("fr-FR")+". Programme indicatif, recalculable à tout moment.":"Configure ton objectif pour créer ton planning.";
+ if(!state.deadline){$("schedule").innerHTML='<div class="empty"><b>Pas encore de planning</b>Commence par définir ton objectif.</div>';return}
+ if(!p.length){$("schedule").innerHTML='<div class="empty"><b>Aucune séance disponible</b>Vérifie la date butoir et tes jours de révision.</div>';return}
+ $("schedule").innerHTML=p.slice(0,60).map(d=>`<div class="daybox"><h3><span>${labelDate(parseDate(d.date))}</span><span>${d.items.reduce((a,x)=>a+x.minutes,0)} min</span></h3>${d.items.map(x=>`<p>• ${SUBJECTS[x.subject][0]} — ${x.minutes} min</p>`).join("")}</div>`).join("")+(p.length>60?`<p class="sub">Affichage des 60 premières séances sur ${p.length} jours planifiés.</p>`:"");
+}
+function updateStats(){
+ const v=pct();$("heroProgress").textContent=v+"%";$("overallText").textContent=v+"%";$("overallBar").style.width=v+"%";$("leftSubjects").textContent=state.progress.filter(x=>x<100).length;
+ const end=parseDate(state.deadline),today=new Date();today.setHours(0,0,0,0);$("heroDays").textContent=end?Math.max(0,Math.ceil((end-today)/86400000)):"—";$("heroMinutes").textContent=state.deadline?state.minutes:"—";$("sessionCount").textContent=makePlan().length;
+}
+function syncForm(){$("deadline").value=state.deadline;$("minutes").value=state.minutes;$("minutesValue").textContent=state.minutes;$("reminderTime").value=state.reminder;document.querySelectorAll(".days input").forEach(x=>x.checked=state.days.includes(+x.value))}
+function renderAll(){persist();renderToday();renderPlan();updateStats()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
+$("minutes").addEventListener("input",e=>$("minutesValue").textContent=e.target.value);
+$("saveGoal").addEventListener("click",()=>{state.deadline=$("deadline").value;state.days=[...document.querySelectorAll(".days input:checked")].map(x=>+x.value);state.minutes=+$("minutes").value;state.reminder=$("reminderTime").value;if(!state.deadline)return alert("Choisis une date butoir.");if(!state.days.length)return alert("Choisis au moins un jour de révision.");const end=parseDate(state.deadline),today=new Date();today.setHours(0,0,0,0);if(end<today)return alert("La date butoir doit être aujourd'hui ou dans le futur.");renderAll();alert("Objectif enregistré. Ton planning est prêt.");document.querySelector('[data-tab="today"]').click()});
+$("saveSubjects").addEventListener("click",()=>{renderAll();alert("Progression enregistrée sur cet appareil.")});
+$("rebuild").addEventListener("click",()=>{renderAll();alert("Planning recalculé avec ton avancement actuel.")});
+$("reminderTime").addEventListener("change",e=>{state.reminder=e.target.value;persist()});
+$("notifyBtn").addEventListener("click",async()=>{if(!("Notification"in window)){alert("Les notifications ne sont pas prises en charge par ce navigateur.");return}try{const permission=await Notification.requestPermission();$("notifyInfo").textContent=permission==="granted"?"Autorisation accordée. Attention : cette version ne peut pas garantir un rappel programmé lorsque l'application est fermée. Pour cela, il faut activer un service Push externe.": "Autorisation non accordée. Tu peux modifier ce choix dans les réglages iOS.";if(permission==="granted"&&"serviceWorker"in navigator){const reg=await navigator.serviceWorker.ready;try{await reg.showNotification("PPL Study",{body:"Les notifications sont autorisées. Le Push automatique doit encore être configuré.",icon:"./icons/icon-192.png"})}catch(e){}}}catch(e){$("notifyInfo").textContent="La demande de permission n'a pas abouti."}});
+$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ppl-study-sauvegarde.json";a.click();URL.revokeObjectURL(url)});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!Array.isArray(v.progress)||v.progress.length!==9)throw Error();state={...defaults(),...v};syncForm();renderSubjects();renderAll();alert("Sauvegarde importée.")}catch(err){alert("Fichier de sauvegarde invalide.")}e.target.value=""});
+$("resetBtn").addEventListener("click",()=>{if(confirm("Effacer tous tes réglages, progrès et séances cochées ? Cette action est irréversible sans sauvegarde.")){state=defaults();syncForm();renderSubjects();renderAll();alert("Données réinitialisées.")}});
+load();syncForm();renderSubjects();renderAll();
+if("serviceWorker"in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
